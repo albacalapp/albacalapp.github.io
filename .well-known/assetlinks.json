@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "io.github.albacalapp.alba",
+    "sha256_cert_fingerprints": ["77:1A:40:C7:66:5B:7E:4F:0F:43:0C:70:E1:7E:DD:25:65:55:42:F5:DB:EE:3B:6D:71:FF:E6:AA:95:A7:3F:C0"]
+  }
+}]
