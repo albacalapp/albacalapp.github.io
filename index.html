@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>알바 급여 캘린더</title>
+<title>알바캘린더</title>
 <meta name="claude:search" content="아르바이트 근무 일정을 캘린더에 기록하면 시급, 야간·연장 가산, 주휴수당, 3.3%나 4대보험 공제를 계산해 예상 실수령액을 보여 주는 앱입니다. 근무지별로 시급과 공제 방식을 저장하고, 월별·연별 합계와 정산일, 실제 입금액을 관리합니다. 알바 급여 계산기, 근무 기록장, 월급 달력입니다.">
 <meta name="theme-color" content="#cdeee2">
 <link rel="manifest" href="manifest.webmanifest">
@@ -49,7 +49,7 @@ h3{font-size:17px;margin:32px 0 10px;padding-top:14px;border-top:2px solid var(-
 </style>
 <header class="top">
   <div class="w hd">
-    <div><h1>알바 급여 캘린더</h1><p>기록은 이 기기에만 저장돼요</p></div>
+    <div><h1>알바캘린더</h1><p>기록은 이 기기에만 저장돼요</p></div>
     <button id="addTop" class="pri">+ 근무</button>
   </div>
   <nav class="w tabs scroll" aria-label="보기">
@@ -582,9 +582,9 @@ $('#s-wp').addEventListener('change',()=>{if(!editS)prefill();sync()});
 $('#fS').addEventListener('input',sync);
 $('#fW').addEventListener('input',syncW);
 $('#rReset').onclick=()=>{D.rates={...RATES};save();renderWp();toast('2026년 요율로 되돌렸어요')};
-$('#bkSave').onclick=async()=>{const fn=`급여캘린더-백업-${TODAY}.json`;
+$('#bkSave').onclick=async()=>{const fn=`알바캘린더-백업-${TODAY}.json`;
   if(window.claude?.use){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:fn,data:backup()});return toast('백업 파일을 저장했어요')}}catch(e){return toast('저장하지 않았어요. "백업 내용 복사"도 쓸 수 있어요')}}
-  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download=`급여캘린더-백업-${TODAY}.json`;document.body.append(a);a.click();a.remove();toast('백업 파일을 저장했어요')}catch(e){toast('파일 저장이 안 되면 "백업 내용 복사"를 써 주세요')}};
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backup()],{type:'application/json'}));a.download=`알바캘린더-백업-${TODAY}.json`;document.body.append(a);a.click();a.remove();toast('백업 파일을 저장했어요')}catch(e){toast('파일 저장이 안 되면 "백업 내용 복사"를 써 주세요')}};
 $('#bkCopy').onclick=async()=>{try{await navigator.clipboard.writeText(backup());toast('백업 내용을 복사했어요. 메모나 메일에 붙여넣어 두세요.')}catch(e){$('#bkText').value=backup();$('#bkText').select();toast('아래 칸의 내용을 길게 눌러 복사하세요')}};
 $('#bkRestore').onclick=()=>restore($('#bkText').value);
 $('#bkFile').onchange=async e=>{const f=e.target.files[0];if(f)restore(await f.text());e.target.value=''};
